@@ -143,10 +143,6 @@ the public Supabase URL and anon/publishable key.
 Then run `backend/sql/enable_push_cron.sql` once. It invokes the worker every
 minute; the worker only sends queued, unexpired reminders and retries failures.
 
-If push is not part of the release, leave `EXPO_PUBLIC_WEB_PUSH_KEY` empty and do
-not run the push migration, worker deployment, or push cron script. The Profile
-screen will continue to support in-app reminders without offering device push.
-
 ### 3. Deploy the backend functions
 
 Install or invoke the [Supabase CLI](https://supabase.com/docs/guides/functions/deploy).
@@ -170,14 +166,8 @@ These endpoints validate the signed-in user's token inside each function.
 Set `GEMINI_API_KEY` and `GEMINI_MODEL` in the project's
 [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets).
 Choose a model available to your Gemini account. Supabase supplies its own runtime
-credentials; account deletion uses the server-only service-role credential.
-Never put these private credentials in frontend configuration.
+credentials.
 
-The retired routine-suggestions function and its old Refresh screen are no longer
-part of the repository or deployment. Keep the `ai_suggestions` table migration
-for compatibility with existing account exports; do not deploy an old copy of the
-retired function.
-Without Gemini configuration, manual habit creation and rule-based planning still work.
 
 ### 4. Start the app
 
@@ -210,11 +200,6 @@ npm run build
 node scripts/check-repository.mjs
 ```
 
-GitHub Actions runs type checks, a production build, service tests, an isolated
-database suite and mocked browser checks. See [MANUAL_TESTING.md](MANUAL_TESTING.md)
-for live-account verification. Automated tests do not establish that hosted
-settings, email delivery or AI responses are correct.
-
 ## Security and current scope
 
 - Local environment files, dependencies, build output and tool caches are ignored.
@@ -230,8 +215,6 @@ settings, email delivery or AI responses are correct.
   interface are not implemented. Re-verified deletion does not support accounts
   with verified MFA factors.
 
-Do not commit real keys, account exports or database dumps. If a secret was ever
-committed, rotate it; adding it to `.gitignore` does not remove it from Git history.
 
 ## Rescue Coach
 
